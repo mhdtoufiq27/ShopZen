@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop – ShopZen</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="css/products.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">ShopZen</span>
+            </a>
+            <div class="nav-location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Deliver to: <strong>Bengaluru, 560001</strong></span>
+            </div>
+            <div class="nav-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search products..." id="searchBar">
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="btn-login">Login</a>
+                <a href="register.html" class="btn-register">Sign Up</a>
+                <a href="cart.html" class="cart-btn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="shop-layout">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Categories</h3>
+                <ul class="cat-list">
+                    <li class="cat-item active" data-cat="all"><i>🛒</i> All Products</li>
+                    <li class="cat-item" data-cat="fruits"><i>🍎</i> Fruits</li>
+                    <li class="cat-item" data-cat="vegetables"><i>🥦</i> Vegetables</li>
+                    <li class="cat-item" data-cat="dairy"><i>🥛</i> Dairy & Eggs</li>
+                    <li class="cat-item" data-cat="snacks"><i>🍫</i> Snacks</li>
+                    <li class="cat-item" data-cat="beverages"><i>🧃</i> Beverages</li>
+                    <li class="cat-item" data-cat="personal"><i>🧴</i> Personal Care</li>
+                    <li class="cat-item" data-cat="household"><i>🧹</i> Household</li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h3>Price Range</h3>
+                <input type="range" min="0" max="500" value="500" class="price-range" id="priceRange">
+                <div class="price-labels">
+                    <span>₹0</span>
+                    <span id="priceVal">₹500</span>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <h3>Sort By</h3>
+                <select class="sort-select" id="sortSelect">
+                    <option value="default">Relevance</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="discount">Best Discount</option>
+                </select>
+            </div>
+            <div class="sidebar-section">
+                <h3>Filter</h3>
+                <label class="checkbox-label"><input type="checkbox" id="onlyDiscounted"> On Sale Only</label>
+                <label class="checkbox-label"><input type="checkbox" id="onlyFresh"> Fresh Items</label>
+            </div>
+        </aside>
+
+        <main class="products-main">
+            <div class="products-header">
+                <h2 id="catTitle">All Products</h2>
+                <span id="productCount" class="product-count">Showing 12 items</span>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <div class="product-card" data-cat="fruits" data-price="49" data-discount="20">
+                    <div class="product-badge">20% OFF</div>
+                    <div class="product-img">🍌</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Bananas (Dozen)</h3>
+                        <p class="product-weight">~1.2 kg</p>
+                        <div class="product-pricing">
+                            <span class="price">₹49</span>
+                            <span class="original-price">₹60</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this, 'Bananas', 49)">Add <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="product-card" data-cat="fruits" data-price="55" data-discount="0">
+                    <div class="product-badge fresh-badge">Fresh</div>
+                    <div class="product-img">🍊</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Oranges</h3>
+                        <p class="product-weight">4 pcs (~600g)</p>
+                        <div class="product-pricing">
+                            <span class="price">₹55</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this, 'Oranges', 55)">Add <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="product-card" data-cat="fruits" data-price="120" data-discount="10">
+                    <div class="product-badge">10% OFF</div>
+                    <div class="product-img">🍇</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Green Grapes</h3>
+                        <p class="product-weight">500 g</p>
+                        <div class="product-pricing">
+                            <span class="price">₹120</span>
+                            <span class="original-price">₹135</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this, 'Green Grapes', 120)">Add <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="product-card" data-cat="vegetables" data-price="25" data-discount="15">
+                    <div class="product-badge">15% OFF</div>
+                    <div class="product-img">🍅</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Tomatoes</h3>
+                        <p class="product-weight">500 g</p>
+                        <div class="product-pricing">
+                            <span class="price">₹25</span>
+                            <span class="original-price">₹30</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this, 'Tomatoes', 25)">Add <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="product-card" data-cat="vegetables" data-price="30" data-discount="0">
+                    <div class="product-img">🥕</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Carrots</h3>
+                        <p class="product-weight">500 g</p>
+                        <div class="product-pricing">
+                            <span class="price">₹30</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this, 'Carrots', 30)">Add <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="product-card" data-cat="dairy" data-price="62" data-discount="0">
+                    <div class="product-badge fresh-badge">Fresh</div>
+                    <div class="product-img">🥛</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Full Cream Milk</h3>
+                        <p class="product-weight">1 litre</p>
+                        <div class="product-pricing">
+                            <span class="price">₹62</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this, 'Full Cream Milk', 62)">Add <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="product-card" data-cat="dairy" data-price="89" data-discount="0">
+                    <div class="product-badge fresh-badge">Fresh</div>
+                    <div class="product-img">🥚</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Farm Fresh Eggs</h3>
+                        <p class="product-weight">12 pcs</p>
+                        <div class="product-pricing">
+                            <span class="price">₹89</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this, 'Farm Fresh Eggs', 89)">Add <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="product-card" data-cat="dairy" data-price="99" data-discount="10">
+                    <div class="product-badge">10% OFF</div>
+                    <div class="product-img">🧀</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Amul Cheese Slices</h3>
+                        <p class="product-weight">200 g</p>
+                        <div class="product-pricing">
+                            <span class="price">₹99</span>
+                            <span class="original-price">₹110</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this, 'Amul Cheese', 99)">Add <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="product-card" data-cat="snacks" data-price="35" data-discount="0">
+                    <div class="product-badge popular-badge">Popular</div>
+                    <div class="product-img">🍟</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Lays Classic Salted</h3>
+                        <p class="product-weight">52 g</p>
+                        <div class="product-pricing">
+                            <span class="price">₹35</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this, 'Lays Classic', 35)">Add <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="product-card" data-cat="snacks" data-price="55" data-discount="5">
+                    <div class="product-badge">5% OFF</div>
+                    <div class="product-img">🍪</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Oreo Cookies</h3>
+                        <p class="product-weight">120 g</p>
+                        <div class="product-pricing">
+                            <span class="price">₹55</span>
+                            <span class="original-price">₹58</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this, 'Oreo Cookies', 55)">Add <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="product-card" data-cat="beverages" data-price="40" data-discount="0">
+                    <div class="product-img">🥤</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Coca-Cola</h3>
+                        <p class="product-weight">750 ml</p>
+                        <div class="product-pricing">
+                            <span class="price">₹40</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this, 'Coca-Cola', 40)">Add <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="product-card" data-cat="beverages" data-price="20" data-discount="0">
+                    <div class="product-img">🧃</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Real Fruit Juice</h3>
+                        <p class="product-weight">200 ml</p>
+                        <div class="product-pricing">
+                            <span class="price">₹20</span>
+                        </div>
+                        <button class="add-to-cart" onclick="addToCart(this, 'Real Fruit Juice', 20)">Add <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <div class="empty-icon">🛒</div>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <a href="cart.html" class="btn-checkout">Proceed to Checkout</a>
+        </div>
+    </div>
+
+
+    <script th:src="@{/main.js}"></script>
+    <script th:src="@{/products.js}"></script>
+</body>
+</html>

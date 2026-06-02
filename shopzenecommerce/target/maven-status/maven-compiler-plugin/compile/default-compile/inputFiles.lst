@@ -1,0 +1,16 @@
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\config\SecurityConfig.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\controller\AuthController.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\controller\AuthPageController.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\controller\OrderController.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\controller\PageController.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\dto\AuthResponse.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\dto\LoginRequest.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\dto\RegisterRequest.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\exception\GlobalExceptionHandler.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\model\Order.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\model\User.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\repository\OrderRepository.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\repository\UserRepository.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\service\AuthService.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\service\OrderService.java
+C:\shopzenecommerce (1)\shopzenecommerce\src\main\java\com\example\shopzenecommerce\ShopzenecommerceApplication.java

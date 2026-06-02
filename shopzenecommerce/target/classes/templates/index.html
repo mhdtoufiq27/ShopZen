@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZen – Delivered in Minutes</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="stylesheet" th:href="@{/index.css}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">ShopZen</span>
+            </a>
+            <div class="nav-location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Deliver to: <strong>Bengaluru, 560001</strong></span>
+            </div>
+            <div class="nav-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search for groceries, veggies, fruits...">
+            </div>
+            <div class="nav-actions">
+                <a href="login.html" class="btn-login">Login</a>
+                <a href="register.html" class="btn-register">Sign Up</a>
+                <a href="/logout" class="btn-logout">Logout</a>
+                <a href="javascript:void(0)" class="cart-btn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">⚡ 10-minute delivery</div>
+            <h1 class="hero-title">
+                Groceries at<br>
+                <span class="hero-highlight">Warp Speed.</span>
+            </h1>
+            <p class="hero-subtitle">Fresh fruits, vegetables, dairy, snacks and more — delivered to your door before you can even find your keys.</p>
+            <div class="hero-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="What do you need today?">
+                <button>Search</button>
+            </div>
+            <div class="hero-tags">
+                <span>🥛 Dairy</span>
+                <span>🍎 Fruits</span>
+                <span>🥦 Veggies</span>
+                <span>🍫 Snacks</span>
+                <span>🧴 Personal Care</span>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card card-1">
+                <div class="delivery-icon">🛵</div>
+                <div class="delivery-text">On the way!</div>
+                <div class="delivery-eta">ETA: 8 mins</div>
+            </div>
+            <div class="hero-card card-2">
+                <div class="stat">10 mins</div>
+                <div class="stat-label">Avg. Delivery</div>
+            </div>
+            <div class="hero-card card-3">
+                <div class="stat">50K+</div>
+                <div class="stat-label">Happy Users</div>
+            </div>
+            <div class="hero-blob"></div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="categories">
+        <div class="section-container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-grid">
+                <a href="products.html?cat=fruits" class="category-card">
+                    <div class="cat-emoji">🍎</div>
+                    <div class="cat-name">Fruits</div>
+                    <div class="cat-count">120+ items</div>
+                </a>
+                <a href="products.html?cat=vegetables" class="category-card">
+                    <div class="cat-emoji">🥦</div>
+                    <div class="cat-name">Vegetables</div>
+                    <div class="cat-count">200+ items</div>
+                </a>
+                <a href="products.html?cat=dairy" class="category-card">
+                    <div class="cat-emoji">🥛</div>
+                    <div class="cat-name">Dairy & Eggs</div>
+                    <div class="cat-count">80+ items</div>
+                </a>
+                <a href="products.html?cat=snacks" class="category-card">
+                    <div class="cat-emoji">🍫</div>
+                    <div class="cat-name">Snacks</div>
+                    <div class="cat-count">300+ items</div>
+                </a>
+                <a href="products.html?cat=beverages" class="category-card">
+                    <div class="cat-emoji">🧃</div>
+                    <div class="cat-name">Beverages</div>
+                    <div class="cat-count">150+ items</div>
+                </a>
+                <a href="products.html?cat=personal" class="category-card">
+                    <div class="cat-emoji">🧴</div>
+                    <div class="cat-name">Personal Care</div>
+                    <div class="cat-count">180+ items</div>
+                </a>
+                <a href="products.html?cat=household" class="category-card">
+                    <div class="cat-emoji">🧹</div>
+                    <div class="cat-name">Household</div>
+                    <div class="cat-count">90+ items</div>
+                </a>
+                <a href="products.html?cat=baby" class="category-card">
+                    <div class="cat-emoji">🍼</div>
+                    <div class="cat-name">Baby Care</div>
+                    <div class="cat-count">60+ items</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED / DEALS -->
+    <section class="deals">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Today's Best Deals</h2>
+                <a href="products.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-badge">20% OFF</div>
+                    <div class="product-img">🍌</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Bananas (Dozen)</h3>
+                        <p class="product-weight">~1.2 kg</p>
+                        <div class="product-pricing">
+                            <span class="price">₹49</span>
+                            <span class="original-price">₹60</span>
+                        </div>
+                        <button class="add-to-cart"
+                                onclick="addToCart(this,'Bananas (Dozen)',49)">
+                            Add <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-badge">Fresh</div>
+                    <div class="product-img">🥚</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Farm Fresh Eggs</h3>
+                        <p class="product-weight">12 pcs</p>
+                        <div class="product-pricing">
+                            <span class="price">₹89</span>
+                        </div>
+                        <button class="add-to-cart"
+                                onclick="addToCart(this,'Farm Fresh Eggs',89)">
+                            Add <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-badge">15% OFF</div>
+                    <div class="product-img">🍅</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Tomatoes</h3>
+                        <p class="product-weight">500 g</p>
+                        <div class="product-pricing">
+                            <span class="price">₹25</span>
+                            <span class="original-price">₹30</span>
+                        </div>
+                        <button class="add-to-cart"
+                                onclick="addToCart(this,'Tomatoes',25)">
+                            Add <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">🥛</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Full Cream Milk</h3>
+                        <p class="product-weight">1 litre</p>
+                        <div class="product-pricing">
+                            <span class="price">₹62</span>
+                        </div>
+                        <button class="add-to-cart"
+                                onclick="addToCart(this,'Full Cream Milk',62)">
+                            Add <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-badge">Popular</div>
+                    <div class="product-img">🍊</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Oranges</h3>
+                        <p class="product-weight">4 pcs (~600g)</p>
+                        <div class="product-pricing">
+                            <span class="price">₹55</span>
+                        </div>
+                        <button class="add-to-cart"
+                                onclick="addToCart(this,'Oranges',55)">
+                            Add <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-badge">10% OFF</div>
+                    <div class="product-img">🧀</div>
+                    <div class="product-info">
+                        <h3 class="product-name">Amul Cheese Slices</h3>
+                        <p class="product-weight">200 g</p>
+                        <div class="product-pricing">
+                            <span class="price">₹99</span>
+                            <span class="original-price">₹110</span>
+                        </div>
+                        <button class="add-to-cart"
+                                onclick="addToCart(this,'Amul Cheese Slices',99)">
+                            Add <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="why-us">
+        <div class="section-container">
+            <h2 class="section-title center">Why Choose ShopZen?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>10-Min Delivery</h3>
+                    <p>Fastest in the city. We promise delivery in under 10 minutes, every single time.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌿</div>
+                    <h3>100% Fresh</h3>
+                    <p>Sourced directly from farms every morning. No compromises on freshness.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure Payments</h3>
+                    <p>UPI, cards, wallets — all secured with bank-grade encryption.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎁</div>
+                    <h3>Daily Deals</h3>
+                    <p>Save more every day with exclusive offers just for ShopZen users.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">⚡ ShopZen</div>
+                <p>Your neighbourhood store, delivered at the speed of thought.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="footer-links">
+                <h4>Help</h4>
+                <a href="#">FAQs</a>
+                <a href="#">Track Order</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Returns</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 ShopZen. All rights reserved.</p>
+        </div>
+    </footer>
+    <div id="cartOverlay" onclick="closeCart()"></div>
+
+    <div id="cartPanel">
+        <h2>🛒 My Cart</h2>
+        <div id="cartItems"></div>
+        <hr>
+        <h3>Total: <span id="cartTotal">₹0</span></h3>
+
+        <a th:href="@{/checkout}">
+            <button type="button">Proceed To Checkout</button>
+        </a>
+        <br><br>
+        <div id="cartPanel">
+            <h2>🛒 My Cart</h2>
+            <div id="cartItems"></div>
+            <hr>
+            <h3>Total: <span id="cartTotal">₹0</span></h3>
+
+            <a th:href="@{/checkout}">
+                <button type="button">
+                    Proceed To Checkout
+                </button>
+            </a>
+
+            <button onclick="closeCart()">
+                Close
+            </button>
+        </div>
+
+        <button onclick="closeCart()">Close</button>
+    </div>
+
+
+
+    <script th:src="@{/main.js}"></script>
+
+
+</body>
+</html>

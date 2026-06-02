@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout – ShopZen</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="stylesheet" th:href="@{/checkout.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">⚡</span>
+            <span class="logo-text">ShopZen</span>
+        </a>
+        <div class="checkout-steps">
+            <div class="step done"><span>1</span> Cart</div>
+            <div class="step-line done"></div>
+            <div class="step active"><span>2</span> Checkout</div>
+            <div class="step-line"></div>
+            <div class="step"><span>3</span> Confirmed</div>
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN CHECKOUT LAYOUT -->
+<div class="checkout-wrapper">
+
+    <!-- LEFT: Delivery + Payment -->
+    <div class="checkout-left">
+
+        <!-- DELIVERY ADDRESS -->
+        <div class="checkout-card">
+            <div class="card-header">
+                <div class="card-icon">📍</div>
+                <h2>Delivery Address</h2>
+            </div>
+            <div class="address-grid">
+                <div class="form-group full">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="mobile" placeholder="9876543210" maxlength="10">
+                </div>
+                <div class="form-group">
+                    <label>Pincode</label>
+                    <input type="text" id="pincode" placeholder="560001" maxlength="6">
+                </div>
+                <div class="form-group full">
+                    <label>Flat / House No. / Building</label>
+                    <input type="text" id="address1" placeholder="e.g. Flat 4B, Green Towers">
+                </div>
+                <div class="form-group full">
+                    <label>Area / Street / Locality</label>
+                    <input type="text" id="address2" placeholder="e.g. MG Road, Indiranagar">
+                </div>
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" id="city" placeholder="Bengaluru" value="Bengaluru">
+                </div>
+                <div class="form-group">
+                    <label>State</label>
+                    <select id="state">
+                        <option>Karnataka</option>
+                        <option>Maharashtra</option>
+                        <option>Tamil Nadu</option>
+                        <option>Telangana</option>
+                        <option>Kerala</option>
+                        <option>Delhi</option>
+                        <option>Uttar Pradesh</option>
+                        <option>Gujarat</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label>Delivery Instructions (Optional)</label>
+                    <input type="text" id="instructions" placeholder="e.g. Leave at door, Ring bell twice">
+                </div>
+            </div>
+        </div>
+
+        <!-- PAYMENT METHOD -->
+        <div class="checkout-card">
+            <div class="card-header">
+                <div class="card-icon">💳</div>
+                <h2>Payment Method</h2>
+            </div>
+
+            <div class="payment-options">
+
+                <!-- UPI -->
+                <div class="payment-tab active" data-tab="upi" onclick="selectPayment('upi')">
+                    <div class="payment-tab-header">
+                        <div class="payment-radio active" id="radio-upi"></div>
+                        <div class="payment-tab-icon">📱</div>
+                        <div class="payment-tab-info">
+                            <div class="payment-tab-title">UPI</div>
+                            <div class="payment-tab-sub">Pay via any UPI app</div>
+                        </div>
+                        <div class="payment-logos">
+                            <span class="pay-logo gpay">G Pay</span>
+                            <span class="pay-logo phonepe">PhonePe</span>
+                            <span class="pay-logo paytm">Paytm</span>
+                        </div>
+                    </div>
+                    <div class="payment-body" id="body-upi">
+                        <div class="upi-options">
+                            <button class="upi-app-btn active" onclick="selectUpiApp(this, 'gpay')">
+                                <span class="upi-emoji">🟢</span> Google Pay
+                            </button>
+                            <button class="upi-app-btn" onclick="selectUpiApp(this, 'phonepe')">
+                                <span class="upi-emoji">🟣</span> PhonePe
+                            </button>
+                            <button class="upi-app-btn" onclick="selectUpiApp(this, 'paytm')">
+                                <span class="upi-emoji">🔵</span> Paytm
+                            </button>
+                            <button class="upi-app-btn" onclick="selectUpiApp(this, 'bhim')">
+                                <span class="upi-emoji">🇮🇳</span> BHIM
+                            </button>
+                        </div>
+                        <div class="upi-id-wrap">
+                            <label>Or enter UPI ID</label>
+                            <div class="upi-input-row">
+                                <input type="text" id="upiId" placeholder="yourname@upi">
+                                <button class="btn-verify" onclick="verifyUpi()">Verify</button>
+                            </div>
+                            <div class="upi-verify-msg" id="upiVerifyMsg"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NET BANKING -->
+                <div class="payment-tab" data-tab="netbanking" onclick="selectPayment('netbanking')">
+                    <div class="payment-tab-header">
+                        <div class="payment-radio" id="radio-netbanking"></div>
+                        <div class="payment-tab-icon">🏦</div>
+                        <div class="payment-tab-info">
+                            <div class="payment-tab-title">Net Banking</div>
+                            <div class="payment-tab-sub">All major banks supported</div>
+                        </div>
+                    </div>
+                    <div class="payment-body hidden" id="body-netbanking">
+                        <div class="bank-grid">
+                            <button class="bank-btn" onclick="selectBank(this, 'SBI')">
+                                <span>🏛️</span> SBI
+                            </button>
+                            <button class="bank-btn" onclick="selectBank(this, 'HDFC')">
+                                <span>🏦</span> HDFC
+                            </button>
+                            <button class="bank-btn" onclick="selectBank(this, 'ICICI')">
+                                <span>🏦</span> ICICI
+                            </button>
+                            <button class="bank-btn" onclick="selectBank(this, 'Axis')">
+                                <span>🏦</span> Axis
+                            </button>
+                            <button class="bank-btn" onclick="selectBank(this, 'Kotak')">
+                                <span>🏦</span> Kotak
+                            </button>
+                            <button class="bank-btn" onclick="selectBank(this, 'Yes')">
+                                <span>🏦</span> Yes Bank
+                            </button>
+                            <button class="bank-btn" onclick="selectBank(this, 'PNB')">
+                                <span>🏛️</span> PNB
+                            </button>
+                            <button class="bank-btn" onclick="selectBank(this, 'BOB')">
+                                <span>🏛️</span> Bank of Baroda
+                            </button>
+                        </div>
+                        <div class="form-group" style="margin-top:16px;">
+                            <label>Or select your bank</label>
+                            <select id="bankSelect">
+                                <option value="">-- Select Bank --</option>
+                                <option>State Bank of India</option>
+                                <option>HDFC Bank</option>
+                                <option>ICICI Bank</option>
+                                <option>Axis Bank</option>
+                                <option>Kotak Mahindra Bank</option>
+                                <option>Yes Bank</option>
+                                <option>Punjab National Bank</option>
+                                <option>Bank of Baroda</option>
+                                <option>Canara Bank</option>
+                                <option>Union Bank of India</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CREDIT / DEBIT CARD -->
+                <div class="payment-tab" data-tab="card" onclick="selectPayment('card')">
+                    <div class="payment-tab-header">
+                        <div class="payment-radio" id="radio-card"></div>
+                        <div class="payment-tab-icon">💳</div>
+                        <div class="payment-tab-info">
+                            <div class="payment-tab-title">Credit / Debit Card</div>
+                            <div class="payment-tab-sub">Visa, Mastercard, RuPay</div>
+                        </div>
+                        <div class="payment-logos">
+                            <span class="pay-logo visa">VISA</span>
+                            <span class="pay-logo mc">MC</span>
+                            <span class="pay-logo rupay">RuPay</span>
+                        </div>
+                    </div>
+                    <div class="payment-body hidden" id="body-card">
+                        <div class="card-preview" id="cardPreview">
+                            <div class="card-chip">▣</div>
+                            <div class="card-number-display" id="cardNumDisplay">•••• •••• •••• ••••</div>
+                            <div class="card-bottom-row">
+                                <div>
+                                    <div class="card-label">Card Holder</div>
+                                    <div class="card-holder-display" id="cardHolderDisplay">YOUR NAME</div>
+                                </div>
+                                <div>
+                                    <div class="card-label">Expires</div>
+                                    <div class="card-expiry-display" id="cardExpiryDisplay">MM/YY</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="address-grid" style="margin-top:16px;">
+                            <div class="form-group full">
+                                <label>Card Number</label>
+                                <input type="text" id="cardNumber"
+                                       placeholder="1234 5678 9012 3456"
+                                       maxlength="19"
+                                       oninput="formatCard(this)">
+                            </div>
+                            <div class="form-group full">
+                                <label>Card Holder Name</label>
+                                <input type="text" id="cardHolder"
+                                       placeholder="Name as on card"
+                                       oninput="updateCardDisplay()">
+                            </div>
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" id="cardExpiry"
+                                       placeholder="MM/YY" maxlength="5"
+                                       oninput="formatExpiry(this)">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="password" id="cardCvv"
+                                       placeholder="•••" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CASH ON DELIVERY -->
+                <div class="payment-tab" data-tab="cod" onclick="selectPayment('cod')">
+                    <div class="payment-tab-header">
+                        <div class="payment-radio" id="radio-cod"></div>
+                        <div class="payment-tab-icon">💵</div>
+                        <div class="payment-tab-info">
+                            <div class="payment-tab-title">Cash on Delivery</div>
+                            <div class="payment-tab-sub">Pay when your order arrives</div>
+                        </div>
+                        <div class="cod-badge">No extra charge</div>
+                    </div>
+                    <div class="payment-body hidden" id="body-cod">
+                        <div class="cod-info">
+                            <div class="cod-row">
+                                <span>💰</span>
+                                <p>Keep exact change ready for a smooth delivery experience.</p>
+                            </div>
+                            <div class="cod-row">
+                                <span>⚡</span>
+                                <p>Our delivery partner will collect payment at your door.</p>
+                            </div>
+                            <div class="cod-row">
+                                <span>🔒</span>
+                                <p>100% safe. No advance payment needed.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RIGHT: Order Summary -->
+    <div class="checkout-right">
+        <div class="order-summary-card">
+            <h2 class="summary-title">Order Summary</h2>
+
+            <!-- Cart items will render here -->
+            <div class="summary-items" id="summaryItems">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <!-- Coupon -->
+            <div class="coupon-row">
+                <input type="text" id="couponInput" placeholder="Enter coupon code">
+                <button class="btn-coupon" onclick="applyCoupon()">Apply</button>
+            </div>
+            <div class="coupon-msg" id="couponMsg"></div>
+
+            <div class="summary-divider"></div>
+
+            <!-- Price Breakdown -->
+            <div class="price-breakdown">
+                <div class="price-row">
+                    <span>Item Total</span>
+                    <span id="itemTotal">₹0</span>
+                </div>
+                <div class="price-row">
+                    <span>Delivery Fee</span>
+                    <span class="free-tag" id="deliveryFee">FREE</span>
+                </div>
+                <div class="price-row discount-row" id="discountRow" style="display:none;">
+                    <span>Coupon Discount</span>
+                    <span class="discount-val" id="discountVal">-₹0</span>
+                </div>
+                <div class="price-row">
+                    <span>Platform Fee</span>
+                    <span>₹2</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="price-row total-row">
+                    <span>Total Payable</span>
+                    <span id="totalPayable">₹0</span>
+                </div>
+            </div>
+
+            <!-- Delivery ETA -->
+            <div class="eta-banner">
+                <span class="eta-icon">⚡</span>
+                <div>
+                    <div class="eta-title">Delivery in 10 minutes</div>
+                    <div class="eta-sub">Estimated arrival: <strong id="etaTime"></strong></div>
+                </div>
+            </div>
+
+            <!-- Place Order Button -->
+            <button class="btn-place-order" id="placeOrderBtn" onclick="placeOrder()">
+                <span id="btnText">Place Order</span>
+                <span id="btnAmount"></span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <div class="secure-note">
+                <i class="fas fa-shield-alt"></i>
+                Safe & Secure Payments. 100% Authentic Products.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ORDER SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+    <div class="success-modal">
+        <div class="success-anim" id="successAnim">✅</div>
+        <h2 class="success-title">Order Placed!</h2>
+        <p class="success-sub">Your order has been confirmed.</p>
+        <div class="success-order-id">Order ID: <strong id="orderId"></strong></div>
+        <div class="success-eta">
+            <span>⚡</span> Arriving in <strong>10 minutes</strong>
+        </div>
+        <div class="success-payment-info" id="successPaymentInfo"></div>
+        <div class="success-actions">
+            <a href="index.html" class="btn-continue">Continue Shopping</a>
+            <a href="#" class="btn-track">Track Order</a>
+        </div>
+    </div>
+</div>
+
+
+<script th:src="@{/main.js}"></script>
+<script th:src="@{/checkout.js}"></script>
+</body>
+</html>

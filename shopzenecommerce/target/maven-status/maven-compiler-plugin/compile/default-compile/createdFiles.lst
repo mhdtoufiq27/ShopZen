@@ -1,0 +1,16 @@
+com\example\shopzenecommerce\service\AuthService.class
+com\example\shopzenecommerce\controller\AuthPageController.class
+com\example\shopzenecommerce\controller\OrderController.class
+com\example\shopzenecommerce\dto\LoginRequest.class
+com\example\shopzenecommerce\dto\RegisterRequest.class
+com\example\shopzenecommerce\controller\AuthController.class
+com\example\shopzenecommerce\repository\UserRepository.class
+com\example\shopzenecommerce\service\OrderService.class
+com\example\shopzenecommerce\model\User.class
+com\example\shopzenecommerce\repository\OrderRepository.class
+com\example\shopzenecommerce\exception\GlobalExceptionHandler.class
+com\example\shopzenecommerce\model\Order.class
+com\example\shopzenecommerce\config\SecurityConfig.class
+com\example\shopzenecommerce\ShopzenecommerceApplication.class
+com\example\shopzenecommerce\controller\PageController.class
+com\example\shopzenecommerce\dto\AuthResponse.class
